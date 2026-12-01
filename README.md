@@ -5,7 +5,7 @@ Assetto Corsa Formula SAE autocross track maintained by UBCO Motorsports Vehicle
 ## Install in Content Manager
 
 1. Download the installable ZIP from [Releases](https://github.com/UBCO-Motorsports/AC-Michigan-18-Track/releases). In Content Manager, select **Install from a file** and install the ZIP. Choose the update for the existing track if prompted.
-2. Select **Michigan 18 | v0.1** for a v0.1 build and start a **Practice** session. The [2026-11-21 release](https://github.com/UBCO-Motorsports/AC-Michigan-18-Track/releases/tag/2026-11-21) is the older build labelled **Michigan 18 (Complete)**.
+2. Select the version you installed and start a **Practice** session. The v0.2 build appears as **Michigan 18 | v0.2**. The [2026-11-21 release](https://github.com/UBCO-Motorsports/AC-Michigan-18-Track/releases/tag/2026-11-21) is labelled **Michigan 18 (Complete)**.
 3. Look for the painted **START** label and solid stripe at the start, and the checkered stripe at the finish.
 
 If you already installed the older [team Drive ZIP](https://drive.google.com/file/d/1yjAOhHDrLDwejy9hCoxCytk4Os2ywlto/view), you can add the markings without reinstalling the track. Download [michigan18_gate_markings.kn5](michigan18_gate_markings.kn5) and [models.ini](models.ini). Back up your existing `models.ini`, then copy both files into `Assetto Corsa\content\tracks\michigan18_complete`. If you customized your `models.ini`, keep it and add the markings model block.
@@ -28,7 +28,7 @@ Download the installable **Michigan 18 (Complete).zip** attached to the [2026-11
 python build_track.py "C:\path\to\Michigan 18 (Complete).zip"
 ```
 
-The v0.1 build writes `dist/Michigan 18 v0.1.zip`. It installs under `michigan18_complete`, copies the course profile to `telemetry/course_profile.json`, and generates `Michigan 18 | v0.1` in the track's `ui/ui_track.json`. The builder checks SHA-256 against the AI line and the KN5 model that contains the timing gates.
+The v0.2 build writes `dist/Michigan 18 v0.2.zip`. It installs under `michigan18_complete`, copies the course profile to `telemetry/course_profile.json`, and generates `Michigan 18 | v0.2` in the track's `ui/ui_track.json`. The builder checks SHA-256 against the AI line and the KN5 model that contains the timing gates.
 
 ## When to update the course profile
 
@@ -38,7 +38,7 @@ Edit the repository's `course_profile.json` and rebuild. The ZIP includes a copy
 | --- | --- |
 | Any track release | Set `track_release_version`. The builder uses it for the ZIP filename and the `Michigan 18 \| v<version>` display name. |
 | Timed route or start/finish gate moves | Bump `course_version`. Recheck how `fast_lane.ai` crosses the gates, remeasure the timed route, and update the gate coordinates, gate source and distance fields as applicable. Align the visible markings with any moved gates. |
-| Reported telemetry distance changes | Bump `course_version`. Update `reported_length_m` and `distance_basis`. v0.1 uses 1,137.918 m. The planned 1,124.772 m scale depends on recorder profile support and Practice validation. |
+| Reported telemetry distance changes | Bump `course_version`. Update `reported_length_m` and `distance_basis`. v0.1 (course version `1`) uses 1,137.918 m. v0.2 (course version `2`) uses 1,124.772 m and requires recorder profile support and Practice validation before release. |
 | `fast_lane.ai` or the KN5 containing the timing gates changes | Inspect the timing differences first, then update the affected SHA-256 value in `timing_file_sha256`. Bump `course_version` if the timed route, gates or reported distance changes. |
 | Visual-only update | Update `track_release_version` for the release. Keep `course_version` after checking that the timed route, gates and reported distance are unchanged. |
 
