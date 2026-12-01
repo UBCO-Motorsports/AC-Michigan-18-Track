@@ -2,16 +2,16 @@
 
 ## Route measurement
 
-The [course map](michigan18-course-map.svg) shows the timed direction along Rayan's `fast_lane.ai`. The start and finish lines come from the `AC_AB_START_L/R` and `AC_AB_FINISH_L/R` markers in `michigan18_complete.kn5`. The dotted connector and pit travel fall outside the measured route.
+The [course map](michigan18-course-map.svg) shows the timed direction along `fast_lane.ai`. The start and finish lines come from the `AC_AB_START_L/R` and `AC_AB_FINISH_L/R` markers in `michigan18_complete.kn5`. The dotted connector and pit travel fall outside the measured route.
 
 Read the 765 XYZ samples from the version 7 AI file as little-endian floats in metres. The point records start at byte 16 and are 20 bytes apart. Intersect each pair of successive samples with both gate segments in horizontal X/Z. Each gate intersects the AI line once, on zero-based segments 22 and 761. Interpolate all three coordinates at each crossing and sum the Euclidean distances on the clipped polyline.
 
 | Distance | Result |
 | --- | ---: |
-| Rayan's line between the gates, 3D | 1,124.772 m |
+| `fast_lane.ai` between the gates, 3D | 1,124.772 m |
 | Same line in horizontal X/Z | 1,124.757 m |
 | Earlier provisional centreline and v0.1 nominal distance | 1,137.918 m |
-| Rayan's 3D line minus the nominal distance | −13.146 m (−1.16%) |
+| 3D `fast_lane.ai` distance minus the nominal distance | −13.146 m (−1.16%) |
 
 Both lines cross the same physical timing gates. The different trajectories between the gates account for the length difference. The result uses static game assets and no telemetry samples. Three decimal places identify the computed polyline value. The largest segment inside the gates is 4.058 m, so the calculation approximates the curved line and has no surveyed accuracy claim.
 

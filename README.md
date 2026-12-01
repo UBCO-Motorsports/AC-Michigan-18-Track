@@ -1,6 +1,6 @@
 # Michigan 18
 
-Assetto Corsa Formula SAE autocross track maintained by UBCO Motorsports Vehicle Dynamics. This revision combines static cones, Rayan's timing line, and visible start and finish markings.
+Assetto Corsa Formula SAE autocross track maintained by UBCO Motorsports Vehicle Dynamics. This revision combines static cones, `fast_lane.ai`, and visible start and finish markings.
 
 ## Install in Content Manager
 
@@ -14,7 +14,7 @@ If you already installed the older [team Drive ZIP](https://drive.google.com/fil
 
 | File | Purpose |
 | --- | --- |
-| `fast_lane.ai` | Timing line by Rayan. The Drive ZIP already includes the same file, which is installed under `ai/`. |
+| `fast_lane.ai` | Timing reference packaged as `ai/fast_lane.ai`. The Drive ZIP includes the same file. |
 | `models.ini` | Loads the base track, static cone colliders, and markings overlay. |
 | `michigan18_gate_markings.kn5` | Start and finish markings and signs aligned to the existing timing gates. |
 | `course_profile.json` | Source for the packaged course settings and versioned display name. |
@@ -30,9 +30,19 @@ python build_track.py "C:\path\to\Michigan 18 (Complete).zip"
 
 The v0.1 build writes `dist/Michigan 18 v0.1.zip`. It installs under `michigan18_complete`, copies the course profile to `telemetry/course_profile.json`, and generates `Michigan 18 | v0.1` in the track's `ui/ui_track.json`. The builder checks SHA-256 against the AI line and the KN5 model that contains the timing gates.
 
-- Give each release a new `track_release_version` in `course_profile.json`. Rebuild to update the display name and ZIP name.
-- Bump `course_version` if the route, gates, or reported timed distance changes. Update the coordinates, distance source, and hashes as appropriate. A visual-only update can keep its course version after confirming the timed route is the same.
-- Keep the installed folder and `track_id` as `michigan18_complete`. The default layout uses an empty `layout_id`, as reported by Assetto Corsa.
+## When to update the course profile
+
+Edit the repository's `course_profile.json` and rebuild. The ZIP includes a copy at `telemetry/course_profile.json`.
+
+| Change | What to update |
+| --- | --- |
+| Any track release | Set `track_release_version`. The builder uses it for the ZIP filename and the `Michigan 18 \| v<version>` display name. |
+| Timed route or start/finish gate moves | Bump `course_version`. Recheck how `fast_lane.ai` crosses the gates, remeasure the timed route, and update the gate coordinates, gate source and distance fields as applicable. Align the visible markings with any moved gates. |
+| Reported telemetry distance changes | Bump `course_version`. Update `reported_length_m` and `distance_basis`. v0.1 uses 1,137.918 m. The planned 1,124.772 m scale depends on recorder profile support and Practice validation. |
+| `fast_lane.ai` or the KN5 containing the timing gates changes | Inspect the timing differences first, then update the affected SHA-256 value in `timing_file_sha256`. Bump `course_version` if the timed route, gates or reported distance changes. |
+| Visual-only update | Update `track_release_version` for the release. Keep `course_version` after checking that the timed route, gates and reported distance are unchanged. |
+
+Keep the installed folder and `track_id` as `michigan18_complete`. The default layout uses an empty `layout_id`, as reported by Assetto Corsa. After a timing change, rebuild the ZIP and run the linked Practice checks before releasing it.
 
 Schema version 1 stores length in metres. Each gate holds two `[X, Z]` world-space endpoints in metres, in left/right marker order. The `start_gate_xz` crossing precedes `finish_gate_xz` in driving order. `ai_path` and `timing_file_sha256` keys are relative to the installed track folder and use `/` separators. `track_release_version` and `course_version` are strings. Recorder support for consuming this file is tracked in [AC-Telemetry-Recorder #2](https://github.com/UBCO-Motorsports/AC-Telemetry-Recorder/issues/2).
 
